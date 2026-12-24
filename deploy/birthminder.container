@@ -1,0 +1,19 @@
+[Unit]
+Description=Birthminder Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/jombidev/birthminder:latest
+ContainerName=birthminder
+Environment=BIRTHMINDER_DATABASE_URL=r2dbc:h2:file:////app/data/db
+EnvironmentFile=/opt/birthminder/.env
+Volume=/opt/birthminder/data:/app/data:Z
+
+[Service]
+Restart=always
+RestartSec=5
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target default.target
